@@ -2,6 +2,12 @@
 
 All notable changes to `k-io-lines` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `reset`, `pending_len`, `is_done`, `flush_pending`, and `count_lines` to `io_lines`.
+- Extended E2E tests and formal verification model to cover pending flush, reader reset, and line counting.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

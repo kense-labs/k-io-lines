@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-按 LF 增量分行，吞掉紧邻 LF 的 CR，末尾孤立 CR 保留。每行最多 4096 字节，限制含 CR 不含 LF。每次最多追加一行，超限时保留游标和已缓存字节。按字节分隔，不校验编码或处理 Unicode 换行符。
+按 LF 增量分行，吞掉紧邻 LF 的 CR，末尾孤立 CR 保留。每行最多 4096 字节，限制含 CR 不含 LF。每次最多追加一行，超限时保留游标和已缓存字节。支持 `next_line`、`flush_pending`、`reset`、`pending_len`、`is_done` 与 `count_lines`。按字节分隔，不校验编码或处理 Unicode 换行符。
 
 ## Architecture
 

@@ -36,3 +36,23 @@ inline fn next_line(r: Reader&, src: const u8[:], pos: i64&, eof: bool, limit: i
     if len >= 0 && len <= 4096 { out.append(r.pending[0..len]); }
     r.used = 0; return 1;
 }
+inline fn reset(r: Reader&) { r.used = 0; r.done = false; }
+inline fn pending_len(r: const Reader&) -> i64 { return r.used; }
+inline fn is_done(r: const Reader&) -> bool { return r.done; }
+inline fn flush_pending(r: Reader&, out: u8[>..]&) -> bool {
+    r.done = true;
+    let u = r.used;
+    if u <= 0 || u > 4096 { r.used = 0; return false; }
+    out.append(r.pending[0..u]);
+    r.used = 0;
+    return true;
+}
+inline fn count_lines(src: const u8[:]) -> i64 {
+    if src.len == 0 { return 0; }
+    var n: i64 = 0;
+    for i in src.len {
+        if src[i] == 10 { n += 1; }
+    }
+    if src[src.len - 1] != 10 { n += 1; }
+    return n;
+}

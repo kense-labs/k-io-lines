@@ -3,8 +3,13 @@
 建议导入名为 `io_lines`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-next_line(input, options) -> Result
-lines_diagnostic(error) -> Diagnostic
+next_line(r, src, pos, eof, limit, out) -> i64
+flush_pending(r, out) -> bool
+reset(r)
+pending_len(r) -> i64
+is_done(r) -> bool
+count_lines(src) -> i64
+lines_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

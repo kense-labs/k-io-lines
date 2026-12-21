@@ -15,6 +15,17 @@ fn main() {
         let emitted = want && (mode == 0 || (mode == 1 && n > 0)); var expected = str("!");
         if emitted { expected.append(a); expected.append(b); }
         let retained = if !want { prefix } else { if emitted { 0 } else { n } };
-        law(k, want, rc >= 0, r.used == retained && out[..] == expected[..] && p == (if want { extra + (if mode == 0 { 1 } else { 0 }) } else { 0 }) && (rc == 1) == emitted && (want || r.pending[0..prefix] == a)); k += 1;
+        law(k, want, rc >= 0, io_lines::pending_len(r) == retained && out[..] == expected[..] && p == (if want { extra + (if mode == 0 { 1 } else { 0 }) } else { 0 }) && (rc == 1) == emitted && (want || r.pending[0..prefix] == a)); k += 1;
     } } } }
+    for n in 0..5 {
+        var r = io_lines::Reader { .. }; var p = 0; var out = str("");
+        let s = "abcd"[0..n];
+        assert(io_lines::next_line(r, s, p, false, 8, out) == 0);
+        let flushed = io_lines::flush_pending(r, out);
+        let want = n > 0;
+        let done_before = io_lines::is_done(r);
+        io_lines::reset(r);
+        law(k, want, flushed, done_before && !io_lines::is_done(r) && io_lines::pending_len(r) == 0 && out[..] == s && io_lines::count_lines(s) == (if n > 0 { 1 } else { 0 }));
+        k += 1;
+    }
 }
