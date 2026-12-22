@@ -1,1 +1,15 @@
-{"scope":"按 LF 增量分行，吞掉紧邻 LF 的 CR，末尾孤立 CR 保留。每行最多 4096 字节，限制含 CR 不含 LF。每次最多追加一行，超限时保留游标和已缓存字节。按字节分隔，不校验编码或处理 Unicode 换行符。","domain":"缓存和新片长度各 0–3，预算 0–6，交叉 LF 后还有数据、末尾和等待三种状态。对照独立长度公式检查消费、输出与失败保留。端到端枚举 10 字节混合文本的全部 512 种切分，另含空片和扩容重试。","mutant":["r.used + count > limit","r.used + count >= limit"]}
+{
+  "scope": "按 LF 增量分行，吞掉紧邻 LF 的 CR，末尾孤立 CR 保留。每行最多 4096 字节，限制含 CR 不含 LF。每次最多追加一行，超限时保留游标和已缓存字节。按字节分隔，不校验编码或处理 Unicode 换行符。",
+  "domain": "缓存和新片长度各 0–3，预算 0–6，交叉 LF 后还有数据、末尾和等待三种状态。对照独立长度公式检查消费、输出与失败保留。端到端枚举 10 字节混合文本的全部 512 种切分，另含空片和扩容重试。",
+  "mutant": [
+    "r.used + count > limit",
+    "r.used + count >= limit"
+  ],
+  "verifiedBounds": {
+    "full": 341,
+    "prefix": 340,
+    "previousFull": 336,
+    "previousSource": "d191e02ef3ad4219a68c6713eacf29c3f3310e8d",
+    "preservedRowsSha256": "23cfa47d98f4c0426f70b8d54bb1d327b3b1a362bfa47c6cf4eb45e767d664b0"
+  }
+}
