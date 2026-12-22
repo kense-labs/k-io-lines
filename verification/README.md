@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `d191e02ef3ad4219a68c6713eacf29c3f3310e8d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `bbe31730cd96bd663c490fddada1aa50b2fd88c3`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为按 LF 增量分行，吞掉紧邻 LF 的 CR，末尾孤立 CR 保留。每行最多 4096 字节，限制含 CR 不含 LF。每次最多追加一行，超限时保留游标和已缓存字节。按字节分隔，不校验编码或处理 Unicode 换行符。
-- [独立判据及枚举](model.k) 生成 336 个观察值，期望为真的有 192 个，为假的有 144 个。
+- [独立判据及枚举](model.k) 生成 341 个观察值，期望为真的有 196 个，为假的有 145 个。
 - 输入边界为缓存和新片长度各 0–3，预算 0–6，交叉 LF 后还有数据、末尾和等待三种状态。对照独立长度公式检查消费、输出与失败保留。端到端枚举 10 字节混合文本的全部 512 种切分，另含空片和扩容重试。
-- 契约文件 SHA-256 为 `af78bff726811427042698c87383f68c2b5780ed1259122dc1160c0c09eaa468`。
+- 契约文件 SHA-256 为 `53d1b8dc8ade048b7916f4f0a93200a7e723d8da5760c2de43b71e669ffc9bcf`。
 
 ## 结果
 
 ```text
-states: 671 generated, 336 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=335 Evaluate=335
+states: 681 generated, 341 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=340 Evaluate=340
 VERDICT: PASS
-states: 673 generated, 337 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=336 Evaluate=336
+states: 683 generated, 342 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=341 Evaluate=341
 VERDICT: PASS
 ```
 
